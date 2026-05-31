@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
+import os
+
 import stripe
 from fastapi.responses import RedirectResponse
 
 from nicegui import app, ui
 
-stripe.api_key = 'not-set'  # TODO: set your Stripe API key here
+stripe.api_key = os.environ.get('STRIPE_API_KEY', 'not-set')
 
 
 @ui.page('/')

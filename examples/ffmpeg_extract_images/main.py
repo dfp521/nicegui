@@ -2,7 +2,6 @@
 import asyncio
 import os
 import pathlib
-import shlex
 import shutil
 import subprocess
 
@@ -10,7 +9,7 @@ from nicegui import app, events, ui
 
 
 def extract(source: str):
-    subprocess.call(shlex.split(f'ffmpeg -i "{source}" -vf fps=1 out_%04d.jpg'))
+    subprocess.call(['ffmpeg', '-i', source, '-vf', 'fps=1', 'out_%04d.jpg'])
 
 
 async def handle_upload(args: events.UploadEventArguments):

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import os
 
 import user
 
@@ -23,4 +24,4 @@ async def async_page():
     ui.label('This is an async page')
 
 
-ui.run(storage_secret='THIS_NEEDS_TO_BE_CHANGED')
+ui.run(storage_secret=os.environ.get('STORAGE_SECRET', 'THIS_NEEDS_TO_BE_CHANGED'))
