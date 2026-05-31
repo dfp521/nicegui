@@ -348,13 +348,14 @@ class Client:
     def delete(self) -> None:
         """Delete a client and all its elements.
 
-        If the global clients dictionary does not contain the client, its elements are still removed and a KeyError is raised.
-        Normally this should never happen, but has been observed (see #1826).
+        This method is idempotent: calling it multiple times on the same client is safe
+        and will not raise a ``KeyError``.
         """
+        if self._deleted:
+            return
         self.remove_all_elements()
         self.outbox.stop()
-        if self.id in Client.instances:
-            del Client.instances[self.id]
+        self.instances.pop(self.id, None)
         self._deleted = True
 
     def check_existence(self) -> None:
