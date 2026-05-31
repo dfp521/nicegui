@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+import secrets
 from pathlib import Path
 
 from fastapi import Request
@@ -10,7 +11,8 @@ from nicegui.page_arguments import RouteMatch
 from website import documentation, fly, header, imprint_privacy, main_page, rate_limits, svg
 
 # session middleware is required for demo in documentation
-app.add_middleware(SessionMiddleware, secret_key=os.environ.get('NICEGUI_SECRET_KEY', ''))
+_secret_key = os.environ.get('NICEGUI_SECRET_KEY') or secrets.token_urlsafe(32)
+app.add_middleware(SessionMiddleware, secret_key=_secret_key)
 rate_limits.setup()
 
 on_fly = fly.setup()

@@ -246,6 +246,10 @@ class App(FastAPI):
         @self.get(url_path.rstrip('/') + '/{filename:path}')  # NOTE: prevent double slashes in route pattern
         def read_item(request: Request, filename: str, nicegui_chunk_size: int = 8192) -> Response:
             filepath = Path(local_directory) / filename
+            try:
+                filepath.resolve().relative_to(Path(local_directory).resolve())
+            except ValueError as e:
+                raise HTTPException(status_code=403, detail='forbidden') from e
             if not filepath.is_file():
                 raise HTTPException(status_code=404, detail='Not Found')
             return get_range_response(filepath, request, chunk_size=nicegui_chunk_size)

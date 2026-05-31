@@ -5,6 +5,7 @@ Please see the `OAuth2 example at FastAPI <https://fastapi.tiangolo.com/tutorial
 use the great `Authlib package <https://docs.authlib.org/en/v0.13/client/starlette.html#using-fastapi>`_ to implement a classing real authentication system.
 Here we just demonstrate the NiceGUI integration.
 """
+import os
 from typing import Optional
 
 from fastapi import Request
@@ -13,7 +14,9 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 from nicegui import app, ui
 
-# in reality users passwords would obviously need to be hashed
+# WARNING: In production, NEVER store plaintext passwords.
+# Use a proper password hashing library like bcrypt or argon2.
+# This is only for demonstration purposes.
 passwords = {'user1': 'pass1', 'user2': 'pass2'}
 
 unrestricted_page_routes = {'/login'}
@@ -53,6 +56,9 @@ def test_page() -> None:
 
 @ui.page('/login')
 def login(redirect_to: str = '/') -> Optional[RedirectResponse]:
+    if not redirect_to.startswith('/') or redirect_to.startswith('//'):
+        redirect_to = '/'
+
     def try_login() -> None:  # local function to avoid passing username and password as arguments
         if passwords.get(username.value) == password.value:
             app.storage.user.update({'username': username.value, 'authenticated': True})
@@ -70,4 +76,4 @@ def login(redirect_to: str = '/') -> Optional[RedirectResponse]:
 
 
 if __name__ in {'__main__', '__mp_main__'}:
-    ui.run(storage_secret='THIS_NEEDS_TO_BE_CHANGED')
+    ui.run(storage_secret=os.environ.get('STORAGE_SECRET', 'THIS_NEEDS_TO_BE_CHANGED'))

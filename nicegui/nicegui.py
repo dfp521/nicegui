@@ -1,5 +1,6 @@
 import asyncio
 import mimetypes
+import os
 import time
 import urllib.parse
 from contextlib import asynccontextmanager
@@ -46,7 +47,9 @@ class SocketIoApp(socketio.ASGIApp):
 
 core.app = app = App(default_response_class=NiceGUIJSONResponse, lifespan=_lifespan)
 core.app.storage.general.initialize_sync()
-core.sio = sio = socketio.AsyncServer(async_mode='asgi', cors_allowed_origins='*', json=json)  # custom orjson wrapper
+_allowed_origins = os.environ.get('NICEGUI_ALLOWED_ORIGINS', '*')
+_cors_allowed = _allowed_origins if _allowed_origins == '*' else [o.strip() for o in _allowed_origins.split(',')]
+core.sio = sio = socketio.AsyncServer(async_mode='asgi', cors_allowed_origins=_cors_allowed, json=json)
 sio_app = SocketIoApp(socketio_server=sio, socketio_path='/socket.io')
 app.mount('/_nicegui_ws/', sio_app)
 

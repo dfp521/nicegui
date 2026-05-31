@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import logging
+import os
 import time
 from typing import Optional
 
@@ -14,8 +15,8 @@ from nicegui import app, ui
 # For local development, you should add http://localhost:8080 to the authorized JavaScript origins.
 # In production, you should add the domain of your website to the authorized JavaScript origins.
 # Make sure you include <origin>/auth in "Authorized redirect URIs".
-GOOGLE_CLIENT_ID = '...'
-GOOGLE_CLIENT_SECRET = '...'
+GOOGLE_CLIENT_ID = os.environ.get('GOOGLE_CLIENT_ID', '...')
+GOOGLE_CLIENT_SECRET = os.environ.get('GOOGLE_CLIENT_SECRET', '...')
 
 oauth = OAuth()
 oauth.register(
@@ -69,5 +70,5 @@ def _is_valid(user_info: dict) -> bool:
 
 ui.run(
     host='localhost',  # NOTE: this ensures that you can run the app locally, accessing via http://127.0.0.1:8080 is not supported by Google OAuth2
-    storage_secret='random secret goes here',
+    storage_secret=os.environ.get('STORAGE_SECRET', 'random-secret-goes-here'),
 )

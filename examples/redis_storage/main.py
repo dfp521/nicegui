@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+import os
+
 from nicegui import app, ui
 
 
@@ -10,4 +12,4 @@ async def index():
     ui.input('tab').bind_value(app.storage.tab, 'text')
 
 
-ui.run(storage_secret='your private key to secure the browser session cookie')
+ui.run(storage_secret=os.environ.get('STORAGE_SECRET', 'your-private-key-to-secure-the-browser-session-cookie'))

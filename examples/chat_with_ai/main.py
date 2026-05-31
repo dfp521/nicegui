@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
+import os
+
 from langchain_openai import ChatOpenAI
 from log_callback_handler import NiceGuiLogElementCallbackHandler
 
 from nicegui import ui
 
-OPENAI_API_KEY = 'not-set'  # TODO: set your OpenAI API key here
+OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY', 'not-set')
 
 
 @ui.page('/')

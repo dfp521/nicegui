@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
+import os
+
 from openai import AsyncOpenAI
 from openai.types.beta.assistant_stream_event import ThreadMessageInProgress
 from openai.types.beta.threads import MessageDeltaEvent, TextDeltaBlock
 
 from nicegui import ui
 
-client = AsyncOpenAI(api_key='provide your OpenAI API key here')
+client = AsyncOpenAI(api_key=os.environ.get('OPENAI_API_KEY', 'provide-your-OpenAI-API-key-here'))
 
 
 @ui.page('/')
